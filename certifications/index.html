@@ -51,6 +51,11 @@
         .hero p { font-size: 17px; color: rgba(255,255,255,0.8); max-width: 640px; margin: 0 auto; }
         .badge-slot { display: inline-flex; align-items: center; justify-content: center; min-width: 220px; min-height: 96px; background: white; border-radius: 12px; padding: 16px 24px; color: var(--text-light); font-size: 13px; border: 2px dashed #94a3b8; }
 
+        .hero .btn { margin-top: 24px; background: white; color: var(--primary); }
+        .hero .btn:hover { background: var(--light); }
+        .waitlist-intro { text-align: center; color: var(--text-light); margin: -22px auto 24px; max-width: 560px; }
+        #waitlist form .btn { justify-self: center; min-width: 220px; }
+
         section.block { padding: 64px 0; }
         section.alt { background: white; }
         .about-pecb { text-align: center; }
@@ -138,6 +143,7 @@
         <h1>Internationally renowned certifications in Artificial Intelligence, Cybersecurity, Digital Transformation and more</h1>
         <p>SkillAI&trade; Academy by Dendrons AI is offering PECB self-study courses and certification, with exams included.</p>
         <p>These certifications are self-study online. For live, trainer-led sessions, <a href="/#cohorts" style="color: inherit; font-weight: 600; text-decoration: underline;">visit our programs</a>.</p>
+        <a href="#waitlist" class="btn">Join the early waitlist</a>
     </header>
 
     <section class="block alt about-pecb">
@@ -200,6 +206,51 @@
         </div>
     </section>
 
+    <section class="block" id="waitlist" style="padding-top: 0;">
+        <div class="wrap">
+            <h2>Join the early waitlist</h2>
+            <p class="waitlist-intro">No payment now. Waitlist members hear first when enrolment opens.</p>
+            <form id="waitlist-form">
+                <label>Full name *<input type="text" name="name" autocomplete="name" required></label>
+                <label>Email *<input type="email" name="email" autocomplete="email" required></label>
+                <label>Phone (optional)<input type="tel" name="phone" autocomplete="tel"></label>
+                <label>Certification *
+                    <select name="course" required>
+                        <option value="">Select a certification</option>
+                        <optgroup label="Artificial intelligence">
+                            <option>ISO/IEC 42001 Lead Implementer</option>
+                            <option>ISO/IEC 42001 Lead Auditor</option>
+                            <option>Certified Artificial Intelligence Professional (CAIP)</option>
+                            <option>Certified Artificial Intelligence Manager (CAIM)</option>
+                            <option>Certified AI Security Professional (CAISP)</option>
+                            <option>Lead AI Risk Manager (LAIRM)</option>
+                        </optgroup>
+                        <optgroup label="Cybersecurity">
+                            <option>ISO/IEC 27001 Lead Implementer</option>
+                            <option>ISO/IEC 27001 Lead Auditor</option>
+                            <option>Certified Lead Ethical Hacker (CLEH)</option>
+                            <option>Certified Cyber Threat Analyst (CCTA)</option>
+                            <option>Certified Digital Forensics Examiner (CDFE)</option>
+                            <option>Certified Incident Responder (CIR)</option>
+                            <option>Certified Advanced Penetration Tester (CAPT)</option>
+                            <option>Certified Linux Foundations (CLF)</option>
+                            <option>Certified Cloud Security Analyst (CCSA)</option>
+                        </optgroup>
+                        <optgroup label="Quality and process">
+                            <option>Six Sigma</option>
+                        </optgroup>
+                        <option>Other</option>
+                    </select>
+                </label>
+                <label class="full">Comments (optional)<textarea name="message" rows="3" maxlength="1000"></textarea></label>
+                <input type="text" name="website" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+                <button type="submit" class="btn full">Join the waitlist</button>
+                <p class="note full">We use these details only to contact you about enrolment.</p>
+                <div id="status" role="status"></div>
+            </form>
+        </div>
+    </section>
+
     <!-- 3. Why learn with SkillAI -->
     <section class="block alt">
         <div class="wrap">
@@ -249,6 +300,42 @@
         document.querySelectorAll('.whatsapp').forEach(btn => {
             const text = `Hello SkillAI Academy, I am interested in the PECB ${btn.dataset.course} certification. Please share details and pricing.`;
             btn.href = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(text)}`;
+        });
+
+        // Waitlist entries go to the same Google script as the home page registration forms.
+        const GOOGLE_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbzMpDxKKyhaP9230mHyz_vwOarXNE0LsYAVpRjpTZDoDgfJGT1BAcr_iH1p1vue3QMx/exec';
+        document.getElementById('waitlist-form').addEventListener('submit', async event => {
+            event.preventDefault();
+            const form = event.target;
+            const button = form.querySelector('button');
+            const status = document.getElementById('status');
+            const entry = Object.fromEntries(new FormData(form));
+            const comment = entry.message.trim();
+            const course = `PECB waitlist: ${entry.course}` + (comment ? ` | Comment: ${comment}` : '');
+            status.className = '';
+            button.disabled = true;
+            try {
+                if (!entry.website) {
+                    await fetch(GOOGLE_SCRIPT_URL, {
+                        method: 'POST',
+                        mode: 'no-cors',
+                        body: JSON.stringify({
+                            cohort: 'finance', timestamp: new Date().toISOString(),
+                            name: entry.name, email: entry.email, phone: entry.phone,
+                            institution: '', institution_type: '', function: '', experience: '',
+                            ai_application: course, programme: course
+                        })
+                    });
+                }
+                form.reset();
+                status.textContent = 'Thank you. You are on the waitlist.';
+                status.className = 'ok';
+            } catch (error) {
+                status.textContent = 'Something went wrong. Please email hello@skillai.academy.';
+                status.className = 'err';
+            } finally {
+                button.disabled = false;
+            }
         });
     </script>
 </body>
