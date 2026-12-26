@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Resources - SkillAI.academy | AI Reading List & Tools</title>
-    <meta name="description" content="Curated AI reads, tools, and guides for government officers, students, and professionals. Updated weekly by SkillAI.academy.">
+    <meta name="description" content="Curated AI reads, tools, and guides for government officers, students, and professionals, from SkillAI.academy.">
     <link rel="canonical" href="https://skillai.academy/resources.html">
     <meta name="robots" content="index, follow">
     <meta property="og:type" content="website">
@@ -93,6 +93,7 @@
         }
 
         /* Filter tags */
+        .filter-btn[hidden] { display: none; }
         .filters {
             display: flex;
             gap: 10px;
@@ -265,7 +266,7 @@
 
     <div class="page-header">
         <h1>Resources</h1>
-        <p>Curated reads, tools, and guides on AI - for government officers, students, and professionals. Updated weekly.</p>
+        <p>Curated reads, tools, and guides on AI - for government officers, students, and professionals.</p>
     </div>
 
     <div class="filters">
@@ -274,7 +275,7 @@
         <button class="filter-btn" onclick="filter('tools', this)">AI Tools</button>
         <button class="filter-btn" onclick="filter('india-ai', this)">India AI</button>
         <button class="filter-btn" onclick="filter('policy', this)">Policy</button>
-        <button class="filter-btn" onclick="filter('original', this)">By Nivedita</button>
+        <button class="filter-btn" data-filter="original" onclick="filter('original', this)" hidden>By Nivedita</button>
     </div>
 
     <div class="resources-grid" id="grid">
@@ -343,6 +344,11 @@
     </footer>
 
     <script>
+        // A filter marked hidden appears by itself once something is filed under it.
+        document.querySelectorAll('.filter-btn[data-filter]').forEach(function (b) {
+            b.hidden = !document.querySelector('.resource-card[data-tag="' + b.dataset.filter + '"]');
+        });
+
         function filter(tag, btn) {
             document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
             btn.classList.add('active');
