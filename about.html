@@ -198,6 +198,15 @@
             .page-header h1 { font-size: 28px; }
             .instructor h3 { font-size: 28px; }
         }
+        .founder-role { border-left: 4px solid #F5A623; background: #fdf6ea; border-radius: 0 10px 10px 0; padding: 16px 20px; margin: 22px 0; font-weight: 600; color: #0f4c75; }
+        .founder-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; background: linear-gradient(135deg, #1a1a2e, #1f4a73); border-radius: 12px; padding: 22px 16px; margin: 0 0 28px; text-align: center; color: #fff; font-size: 13px; line-height: 1.4; }
+        .founder-stats span { display: block; }
+        .founder-stats .num { font-size: 32px; font-weight: 700; color: #F5A623; line-height: 1.1; margin-bottom: 4px; }
+        @media (max-width: 600px) { .founder-stats { grid-template-columns: 1fr; gap: 16px; } }
+        .points-head { margin-bottom: 8px; }
+        .points { list-style: none; margin: 0 0 22px; padding: 0; line-height: 1.5; font-size: 14px; }
+        .points li { position: relative; padding-left: 22px; margin-bottom: 6px; }
+        .points li::before { content: '✦'; position: absolute; left: 0; color: #F5A623; }
     </style>
 </head>
 <body>
@@ -220,25 +229,31 @@
                 <div class="bio">
                     <p>Nivedita is the <strong>founder of Dendrons AI</strong>, an Applied AI startup supported by Google for Startups. She started <strong>SkillAI&trade; Academy</strong> as a vertical of Dendrons AI, following overwhelming demand for her envisioning sessions, which help organisations imagine what is possible with AI in their real-life scenarios. She has designed and led AI envisioning sessions for government departments, top PSUs and leading academic institutions.</p>
 
-                    <p><strong>664</strong> government officials and PSU executives · <strong>60+</strong> private enterprise professionals · talks for <strong>700+</strong> students</p>
+                    <p class="founder-role">Today she designs SkillAI&trade;'s programs drawing on her vast experience as a practitioner, building and scaling products across industry and government.</p>
+
+                    <div class="founder-stats">
+                        <div><span class="num">664</span><span>Government officials and PSU executives</span></div>
+                        <div><span class="num">60+</span><span>Private enterprise professionals</span></div>
+                        <div><span class="num">700+</span><span>Students reached through talks</span></div>
+                    </div>
 
                     <p>Born and raised in Bihar and Jharkhand, and further enriched by Wharton and Stanford, Nivedita is defined by the 4Cs: <strong>Curiosity, Courage, Compassion, and Creativity</strong>. Through 16 years of work, she has blended digital innovation, finance, and social impact to launch and scale multiple innovative, category-creating products and platforms across the US, UK, and Asia, contributing $100-200M in topline revenue. She has been tapped for her innovation, strategy, and growth expertise by renowned institutions including The World Bank, British Telecom, Reserve Bank Innovation Hub India, and several venture-backed startups.</p>
 
-                    <p><strong>Career Highlights:</strong></p>
-                    <div style="line-height: 1.4;">
-                        <p style="margin-bottom: 4px;">✨ Founding Head, Microsoft Asia - Private Equity & Venture Capital Partnerships vertical</p>
-                        <p style="margin-bottom: 4px;">✨ Founding Head, Asia's 1st Digital Gold Fintech product (on Paytm, PhonePe, Google Pay)</p>
-                        <p style="margin-bottom: 4px;">✨ Prime Minister's Fellow - piloted & scaled Digital Payments & Digital Public Infrastructure for Govt. of India</p>
-                        <p style="margin-bottom: 4px;">✨ Omnichannel Innovation Lead, Estée Lauder, New York</p>
-                    </div>
+                    <p class="points-head"><strong>Career Highlights:</strong></p>
+                    <ul class="points">
+                        <li>Founding Head, Private Equity & Venture Capital Partnerships vertical, Microsoft Asia</li>
+                        <li>Founding Head, Asia's 1st Digital Gold Fintech platform</li>
+                        <li>Prime Minister's Fellow - piloted & scaled Digital Payments & Digital Public Infrastructure for Govt. of India</li>
+                        <li>Omnichannel Innovation Lead, Estée Lauder, New York</li>
+                    </ul>
 
-                    <div style="margin-top: 12px;">
-                        <p style="margin-bottom: 6px;"><strong>Teaching Experience:</strong></p>
-                        <p style="margin-bottom: 4px;"><span style="color: #F5A623;">✦</span> Taught in executive education programs at ISB and multiple IIMs</p>
-                        <p style="margin-bottom: 4px;"><span style="color: #F5A623;">✦</span> External Faculty on Applied AI, Administrative Training Institute, Jharkhand Government</p>
-                        <p style="margin-bottom: 4px;"><span style="color: #F5A623;">✦</span> External Faculty on Applied AI, CMPDIL, a Mini Ratna PSU, and IICM (Indian Institute of Coal Management)</p>
-                        <p style="margin-bottom: 12px;"><span style="color: #F5A623;">✦</span> Invited for talks on AI at leading academic institutions, Doordarshan and popular media channels</p>
-                    </div>
+                    <p class="points-head"><strong>Teaching Experience:</strong></p>
+                    <ul class="points">
+                        <li>Taught in executive education programs at ISB and multiple IIMs</li>
+                        <li>External Faculty on Applied AI, Administrative Training Institute, Jharkhand Government</li>
+                        <li>External Faculty on Applied AI, CMPDIL, a Mini Ratna PSU, and IICM (Indian Institute of Coal Management)</li>
+                        <li>Invited for talks on AI at leading academic institutions, Doordarshan and popular media channels</li>
+                    </ul>
 
                     <p>Nivedita's academic roots are in <strong>Computer Science</strong> (Distinction, ranked 1st), <strong>Social Impact</strong> (ranked 1st across India), and <strong>Business</strong> (Wharton MBA, with merit-based Joseph Wharton & Omnicom Fellowships and professional education in Venture Capital from Stanford).</p>
                 </div>
